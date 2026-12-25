@@ -209,8 +209,8 @@ function buildIslandMesh(tex) {
     ISLAND_TOP_R,
     0.42,
     ISLAND_H,
-    96,
-    40,
+    128,
+    48,
     false
   );
   geo.translate(0, -ISLAND_H / 2, 0); // top rim sits at y = 0
