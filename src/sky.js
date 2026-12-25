@@ -24,6 +24,10 @@ const DOME_FRAG = /* glsl */ `
     vec3 col = mix(cLow, cMid, smoothstep(0.0, 0.30, h));
     col = mix(col, cTop, smoothstep(0.30, 0.80, h));
 
+    // Soft horizon haze band so sky and island silhouette meet softly.
+    float haze = exp(-abs(d.y) * 14.0);
+    col = mix(col, mix(cLow, vec3(1.0), 0.35), haze * 0.40);
+
     vec3 sd = normalize(uSunDir);
     float sdot = max(dot(d, sd), 0.0);
     float horizon = exp(-abs(d.y) * 8.0);

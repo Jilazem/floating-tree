@@ -231,8 +231,9 @@ function buildTrunk(tex) {
       mult *= 1 + f * (0.18 + 0.16 * Math.cos(a2 * 5)); // buttress lobes
     }
     const nr = r * mult;
-    pos.setX(i, (x0 / r) * nr);
-    pos.setZ(i, (z0 / r) * nr);
+    const bend = Math.sin((Math.PI * y) / H);
+    pos.setX(i, (x0 / r) * nr + bend * 0.17);
+    pos.setZ(i, (z0 / r) * nr + bend * 0.06);
   }
   pos.needsUpdate = true;
   geo.computeVertexNormals();
@@ -354,13 +355,13 @@ function buildBranchSkeleton() {
       Math.sin(az) * 0.78
     ).normalize();
     const start = new THREE.Vector3(Math.cos(az) * 0.17, 4.32, Math.sin(az) * 0.17);
-    grow(start, dir, 2.65, 0.34, 0.12, 0);
+    grow(start, dir, 2.65, 0.28, 0.12, 0);
   }
   grow(
     new THREE.Vector3(0.04, 4.5, -0.03),
     new THREE.Vector3(0.06, 1, -0.05).normalize(),
     2.15,
-    0.4,
+    0.33,
     0.1,
     0
   );
@@ -387,7 +388,7 @@ function buildBranchSkeleton() {
 function buildLeafSlots(tips, rng) {
   const slots = [];
   const PUFFS = 56;
-  const PER_PUFF = 190;
+  const PER_PUFF = 205;
   const crownC = new THREE.Vector3(0, 8.6, 0);
   const step = Math.max(1, Math.floor(tips.length / PUFFS));
   const xAxis = new THREE.Vector3();
@@ -436,7 +437,7 @@ function buildLeafSlots(tips, rng) {
       slots.push({
         pos,
         quat,
-        size: 0.58 + rng() * 0.38,
+        size: 0.46 + rng() * 0.32,
         flex: tip.flex,
       });
     }
